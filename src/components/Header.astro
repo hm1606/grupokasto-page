@@ -109,7 +109,7 @@ const menus: Record<string, MenuItem[]> = {
                             href={item.href}
                             class:list={['mt-1 flex items-center justify-between rounded-2xl bg-marino px-5 py-3.5 text-[0.8rem] font-semibold text-nube transition-colors hover:bg-azul', sub.length > 5 && 'col-span-2']}
                           >
-                            {tx.seeAll} {item.label.toLowerCase()}
+                            {item.key === 'services' ? tx.seeAllMasc : tx.seeAll} {item.label.toLowerCase()}
                             <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                               <path d="M3 8h10m-4-4 4 4-4 4" />
                             </svg>
@@ -188,7 +188,7 @@ const menus: Record<string, MenuItem[]> = {
                     {item.key !== 'about' && (
                       <li>
                         <a href={item.href} aria-current={here === item.href ? 'page' : undefined} class="m-sub block py-1.5 text-base font-semibold text-celeste">
-                          {tx.seeAllShort}
+                          {item.key === 'services' ? tx.seeAllShortMasc : tx.seeAllShort}
                         </a>
                       </li>
                     )}
